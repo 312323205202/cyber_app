@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign up</title>
+</head>
+<body>
+<h1>Time Capsule - Sign up</h1>
+
+<p th:if="${error != null}" th:text="${error}" style="color: red"></p>
+
+<form method="post" action="/signup">
+    <p>Name<br><input type="text" name="name" maxlength="100" required></p>
+    <p>Email<br><input type="email" name="email" maxlength="255" required></p>
+    <p>Password<br><input type="password" name="password" maxlength="72" required></p>
+    <p><button type="submit">Sign up</button></p>
+</form>
+
+<p>Already have an account? <a href="/signin">Sign in</a></p>
+</body>
+</html>

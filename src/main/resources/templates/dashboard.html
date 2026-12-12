@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+</head>
+<body>
+<h1>Time Capsule</h1>
+
+<p>
+    Signed in as <b th:text="${userName}"></b> |
+    <a href="/capsule/new">New capsule</a> |
+    <a href="/signout">Sign out</a>
+</p>
+
+<!-- Only the title and unlock time are printed here, never the message. -->
+<h2>Locked</h2>
+<ul>
+    <li th:each="c : ${locked}">
+        <a th:href="'/capsule/' + ${c.id}" th:text="${c.title}"></a>
+        - unlocks at <span th:text="${c.unlockAt}"></span>
+    </li>
+</ul>
+
+<h2>Unlocked</h2>
+<ul>
+    <li th:each="c : ${unlocked}">
+        <a th:href="'/capsule/' + ${c.id}" th:text="${c.title}"></a>
+        - unlocked since <span th:text="${c.unlockAt}"></span>
+    </li>
+</ul>
+</body>
+</html>
