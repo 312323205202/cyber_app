@@ -3,7 +3,7 @@
 Write a message, pick an unlock date and time, and the message cannot be read until then.
 
 - Java 17+, Spring Boot 4.2.0, Maven
-- Thymeleaf pages (plain HTML, no JavaScript)
+- Thymeleaf pages styled by one plain CSS file (no JavaScript, no transitions or animations)
 - MySQL 8 through Spring Data JPA (Java Persistence API)
 - Passwords stored as BCrypt hashes
 - Login state kept in `HttpSession`; `AuthInterceptor` blocks `/dashboard` and `/capsule/**` for visitors who are not signed in
@@ -21,6 +21,8 @@ Write a message, pick an unlock date and time, and the message cannot be read un
 | `web/AuthInterceptor.java` | Redirects to `/signin` when nobody is signed in |
 | `config/WebConfig.java` | Lists the pages the interceptor protects |
 | `templates/*.html` | The five pages |
+| `static/css/style.css` | Colours, fonts and layout for all five pages |
+| `static/fonts/` | The two typefaces (Fraunces, Plus Jakarta Sans) with their open-font licences; bundled so the pages need no internet |
 
 ## Prerequisites
 
@@ -100,4 +102,4 @@ No Maven on PATH: open the folder in IntelliJ IDEA (it bundles Maven) and run `T
 - CSRF (Cross-Site Request Forgery) protection and a new session id at sign-in
 - Server-side length checks (only the HTML `maxlength` limits apply)
 - Edit/delete, email delivery, attachments
-- Dates are shown in raw form (`2026-12-31T18:30`) and use the server's clock
+- Unlock times use the server's clock

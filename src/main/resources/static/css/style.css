@@ -1,0 +1,531 @@
+/* Time Capsule - one stylesheet for all five pages.
+   Plain CSS only: no JavaScript, no transitions, no animations.
+   Theme: a night sky just before dawn. Messages are shown on a sheet of paper. */
+
+/* ---------- Fonts (files are in /static/fonts, so no internet is needed) ---------- */
+@font-face {
+    font-family: "Fraunces";
+    src: url("../fonts/fraunces.woff2") format("woff2");
+    font-weight: 100 900;
+}
+
+@font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("../fonts/plus-jakarta-sans.woff2") format("woff2");
+    font-weight: 200 800;
+}
+
+/* ---------- Colours ---------- */
+:root {
+    --midnight: #0b1026;  /* top of the sky */
+    --star: #f5f2ff;      /* main text on the dark sky */
+    --muted: #bcb8e0;     /* less important text on the dark sky */
+    --amber: #ffc16e;     /* dawn light: buttons, links, highlights */
+    --coral: #ff9a6b;     /* second colour of the button gradient */
+    --rose: #ff9fb0;      /* error messages */
+    --paper: #fbf6ec;     /* sheet of paper */
+    --ink: #262040;       /* text on paper */
+    --ink-soft: #6f6787;  /* less important text on paper */
+}
+
+/* ---------- Base ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--star);
+    font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+
+    /* The background is built from layers, listed front to back:
+       ten small stars near the edges, two glows for the dawn at the bottom, then the night sky.
+       "fixed" keeps the sky still while the page scrolls. */
+    background-color: var(--midnight);
+    background-image:
+        radial-gradient(circle at 3% 9%, #ffffff 0, #ffffff 1px, transparent 2px),
+        radial-gradient(circle at 1.5% 21%, #ffffff 0, #ffffff 1.5px, transparent 2.5px),
+        radial-gradient(circle at 2.5% 34%, #ffffff 0, #ffffff 1px, transparent 2px),
+        radial-gradient(circle at 2% 58%, #ffffff 0, #ffffff 1px, transparent 2px),
+        radial-gradient(circle at 97% 7%, #ffffff 0, #ffffff 1.5px, transparent 2.5px),
+        radial-gradient(circle at 96% 18%, #ffffff 0, #ffffff 1px, transparent 2px),
+        radial-gradient(circle at 98% 30%, #ffffff 0, #ffffff 1px, transparent 2px),
+        radial-gradient(circle at 96.5% 52%, #ffffff 0, #ffffff 1.5px, transparent 2.5px),
+        radial-gradient(circle at 42% 2.5%, #ffffff 0, #ffffff 1px, transparent 2px),
+        radial-gradient(circle at 61% 3%, #ffffff 0, #ffffff 1px, transparent 2px),
+        radial-gradient(ellipse 70% 38% at 50% 108%, rgba(255, 176, 96, 0.75), transparent 70%),
+        radial-gradient(ellipse 110% 60% at 50% 112%, rgba(214, 84, 130, 0.65), transparent 70%),
+        linear-gradient(180deg, #0b1026 0%, #151a47 45%, #33246e 100%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+a {
+    color: var(--amber);
+}
+
+h1, h2 {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 500;
+    margin: 0;
+    text-wrap: balance;  /* keeps the lines of a heading about the same length */
+}
+
+h1 {
+    font-size: 46px;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+}
+
+h2 {
+    font-size: 26px;
+    line-height: 1.2;
+}
+
+/* ---------- Logo ---------- */
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--star);
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 21px;
+    text-decoration: none;
+}
+
+/* Small glowing sun next to the site name */
+.logo-mark {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff0cf, var(--amber) 55%, var(--coral));
+    box-shadow: 0 0 18px rgba(255, 176, 96, 0.8);
+}
+
+/* ---------- Glass card (see-through panel on the sky) ---------- */
+.glass {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(4, 6, 28, 0.45);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+/* ---------- Sign-in and sign-up pages: text on the left, form on the right ---------- */
+.auth {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 72px;
+    max-width: 1080px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 40px 28px;
+}
+
+.hero-title {
+    font-size: 58px;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin: 44px 0 20px;
+}
+
+.hero-text {
+    max-width: 30em;
+    margin: 0;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+/* Two short selling points under the hero text */
+.points {
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--star);
+}
+
+.points li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--amber);
+}
+
+.auth-card {
+    padding: 36px;
+}
+
+.auth-card h2 {
+    margin-bottom: 24px;
+}
+
+/* "No account yet? Sign up" line inside the card */
+.switch {
+    margin: 22px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+    text-align: center;
+}
+
+/* ---------- Forms ---------- */
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input, textarea {
+    display: block;
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 13px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 12px;
+    background: rgba(8, 10, 38, 0.5);
+    color: var(--star);
+    font-family: inherit;
+    font-size: 16px;
+}
+
+/* Amber ring around the field being typed in */
+input:focus, textarea:focus {
+    border-color: var(--amber);
+    outline: 2px solid rgba(255, 193, 110, 0.45);
+    outline-offset: 0;
+}
+
+/* Chrome paints saved logins white; keep them dark to match the page */
+input:-webkit-autofill {
+    -webkit-text-fill-color: var(--star);
+    box-shadow: 0 0 0 100px #171a45 inset;
+}
+
+.button {
+    display: inline-block;
+    padding: 13px 28px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--amber), var(--coral));
+    box-shadow: 0 10px 26px rgba(255, 154, 107, 0.35);
+    color: #2a1535;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: linear-gradient(135deg, #ffd596, #ffb08a);
+}
+
+/* Button as wide as the form */
+.wide {
+    width: 100%;
+}
+
+/* Message shown when a form is rejected */
+.error {
+    margin: 0 0 22px;
+    padding: 12px 15px;
+    border: 1px solid rgba(255, 159, 176, 0.5);
+    border-radius: 12px;
+    background: rgba(255, 110, 140, 0.14);
+    color: var(--rose);
+    font-size: 15px;
+}
+
+/* ---------- Pages shown after sign-in ---------- */
+.page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 28px 28px 80px;
+}
+
+/* Narrower column for writing and reading a capsule */
+.page-narrow {
+    max-width: 760px;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 56px;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* Outlined pill used for "Sign out" */
+.ghost {
+    padding: 8px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 999px;
+    color: var(--star);
+    text-decoration: none;
+}
+
+.ghost:hover {
+    border-color: var(--amber);
+    color: var(--amber);
+}
+
+/* Greeting on the left, "New capsule" button on the right */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 20px;
+}
+
+.hero .hero-text {
+    margin-top: 12px;
+}
+
+.section-title {
+    margin: 44px 0 18px;
+}
+
+/* ---------- Capsule cards on the dashboard ---------- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.capsule {
+    display: block;
+    padding: 22px;
+    color: var(--star);
+    text-decoration: none;
+}
+
+.capsule:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+/* Unlocked capsules are lit by the dawn colour */
+.capsule-open {
+    border-color: rgba(255, 193, 110, 0.5);
+    background: rgba(255, 176, 96, 0.13);
+}
+
+.capsule-open:hover {
+    border-color: var(--amber);
+    background: rgba(255, 176, 96, 0.2);
+}
+
+/* Rounded square that holds the lock icon */
+.badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--star);
+}
+
+.badge-open {
+    background: linear-gradient(135deg, var(--amber), var(--coral));
+    color: #2a1535;
+}
+
+/* Lock icons are drawn as lines in the current text colour */
+.icon {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.capsule-title {
+    display: block;
+    margin: 20px 0 6px;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 21px;
+    line-height: 1.25;
+    overflow-wrap: break-word;
+}
+
+.capsule-date {
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Text shown when a list has no capsules */
+.empty {
+    margin: 0;
+    color: var(--muted);
+}
+
+/* ---------- Locked capsule page ---------- */
+.locked-box {
+    padding: 56px 32px;
+    text-align: center;
+}
+
+.locked-box .badge {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 24px;
+    border-radius: 18px;
+}
+
+.locked-box .icon {
+    width: 34px;
+    height: 34px;
+}
+
+.locked-box p {
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.locked-box b {
+    color: var(--amber);
+}
+
+/* ---------- Paper: the sheet used for writing and reading a message ---------- */
+.paper {
+    padding: 48px 52px;
+    border-radius: 16px;
+    background: var(--paper);
+    box-shadow: 0 30px 70px rgba(4, 6, 28, 0.55);
+    color: var(--ink);
+}
+
+.paper-meta {
+    margin: 0 0 10px;
+    color: var(--ink-soft);
+    font-size: 14px;
+}
+
+/* The message itself; pre-wrap keeps the writer's line breaks */
+.letter {
+    margin: 26px 0 0;
+    padding-top: 26px;
+    border-top: 1px solid #e3d9c6;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 19px;
+    line-height: 1.75;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+/* Form fields look different on paper: light boxes with dark text */
+.paper h1 {
+    margin-bottom: 28px;
+}
+
+.paper input, .paper textarea {
+    border: 1px solid #d9cdb6;
+    background: #ffffff;
+    color: var(--ink);
+}
+
+.paper textarea {
+    min-height: 220px;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    resize: vertical;
+}
+
+.paper input:focus, .paper textarea:focus {
+    border-color: #d98a3d;
+    outline: 2px solid rgba(217, 138, 61, 0.35);
+}
+
+.paper .error {
+    border-color: #e5a3ad;
+    background: #fbe6e9;
+    color: #9a2b40;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 26px;
+}
+
+/* ---------- Medium screens ---------- */
+@media (max-width: 860px) {
+    /* Stack the sign-in text above the form */
+    .auth {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        align-content: center;
+    }
+
+    .hero-title {
+        font-size: 42px;
+        margin-top: 32px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 560px) {
+    h1 {
+        font-size: 34px;
+    }
+
+    .hero-title {
+        font-size: 36px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav {
+        margin-bottom: 36px;
+    }
+
+    /* The name is already in the greeting, so drop it from the top bar */
+    .nav-right span {
+        display: none;
+    }
+
+    .auth-card {
+        padding: 26px;
+    }
+
+    .paper {
+        padding: 30px 24px;
+    }
+}

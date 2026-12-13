@@ -2,32 +2,67 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard - Time Capsule</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-<h1>Time Capsule</h1>
+<div class="page">
 
-<p>
-    Signed in as <b th:text="${userName}"></b> |
-    <a href="/capsule/new">New capsule</a> |
-    <a href="/signout">Sign out</a>
-</p>
+    <div class="nav">
+        <a class="logo" href="/dashboard"><span class="logo-mark"></span>Time Capsule</a>
+        <div class="nav-right">
+            <span th:text="${userName}"></span>
+            <a class="ghost" href="/signout">Sign out</a>
+        </div>
+    </div>
 
-<!-- Only the title and unlock time are printed here, never the message. -->
-<h2>Locked</h2>
-<ul>
-    <li th:each="c : ${locked}">
-        <a th:href="'/capsule/' + ${c.id}" th:text="${c.title}"></a>
-        - unlocks at <span th:text="${c.unlockAt}"></span>
-    </li>
-</ul>
+    <div class="hero">
+        <div>
+            <h1>Hello, <span th:text="${userName}"></span>.</h1>
+            <p class="hero-text">
+                <span th:text="${locked.size()}"></span> locked,
+                <span th:text="${unlocked.size()}"></span> ready to read.
+            </p>
+        </div>
+        <a class="button" href="/capsule/new">New capsule</a>
+    </div>
 
-<h2>Unlocked</h2>
-<ul>
-    <li th:each="c : ${unlocked}">
-        <a th:href="'/capsule/' + ${c.id}" th:text="${c.title}"></a>
-        - unlocked since <span th:text="${c.unlockAt}"></span>
-    </li>
-</ul>
+    <!-- Only the title and unlock time are printed here, never the message. -->
+    <h2 class="section-title">Locked</h2>
+    <p class="empty" th:if="${locked.isEmpty()}">No locked capsules. Write one and choose when it opens.</p>
+    <div class="grid">
+        <a class="glass capsule" th:each="c : ${locked}" th:href="'/capsule/' + ${c.id}">
+            <span class="badge">
+                <svg class="icon" viewBox="0 0 24 24">
+                    <rect x="5" y="11" width="14" height="9" rx="2"/>
+                    <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+                </svg>
+            </span>
+            <span class="capsule-title" th:text="${c.title}"></span>
+            <span class="capsule-date">
+                Opens <span th:text="${#temporals.format(c.unlockAt, 'dd MMM yyyy, HH:mm')}"></span>
+            </span>
+        </a>
+    </div>
+
+    <h2 class="section-title">Unlocked</h2>
+    <p class="empty" th:if="${unlocked.isEmpty()}">Nothing has unlocked yet.</p>
+    <div class="grid">
+        <a class="glass capsule capsule-open" th:each="c : ${unlocked}" th:href="'/capsule/' + ${c.id}">
+            <span class="badge badge-open">
+                <svg class="icon" viewBox="0 0 24 24">
+                    <rect x="5" y="11" width="14" height="9" rx="2"/>
+                    <path d="M8 11V8a4 4 0 0 1 7.6-1.7"/>
+                </svg>
+            </span>
+            <span class="capsule-title" th:text="${c.title}"></span>
+            <span class="capsule-date">
+                Opened <span th:text="${#temporals.format(c.unlockAt, 'dd MMM yyyy, HH:mm')}"></span>
+            </span>
+        </a>
+    </div>
+
+</div>
 </body>
 </html>

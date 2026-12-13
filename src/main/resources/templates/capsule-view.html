@@ -2,20 +2,46 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Capsule</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Capsule - Time Capsule</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-<h1 th:text="${title}"></h1>
+<div class="page page-narrow">
 
-<p th:if="${locked}">
-    This capsule is locked until <b th:text="${unlockAt}"></b>.
-</p>
+    <div class="nav">
+        <a class="logo" href="/dashboard"><span class="logo-mark"></span>Time Capsule</a>
+        <div class="nav-right">
+            <a class="ghost" href="/signout">Sign out</a>
+        </div>
+    </div>
 
-<div th:if="${!locked}">
-    <p>Unlocked since <span th:text="${unlockAt}"></span>.</p>
-    <pre th:text="${body}"></pre>
+    <!-- Shown while the capsule is still locked -->
+    <div class="glass locked-box" th:if="${locked}">
+        <span class="badge">
+            <svg class="icon" viewBox="0 0 24 24">
+                <rect x="5" y="11" width="14" height="9" rx="2"/>
+                <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+            </svg>
+        </span>
+        <h1 th:text="${title}"></h1>
+        <p>
+            This capsule is locked until
+            <b th:text="${#temporals.format(unlockAt, 'dd MMM yyyy, HH:mm')}"></b>.
+        </p>
+    </div>
+
+    <!-- Shown after the unlock time; the controller only sends "body" in this case -->
+    <div class="paper" th:if="${!locked}">
+        <p class="paper-meta">
+            Unlocked on <span th:text="${#temporals.format(unlockAt, 'dd MMM yyyy, HH:mm')}"></span>
+        </p>
+        <h1 th:text="${title}"></h1>
+        <p class="letter" th:text="${body}"></p>
+    </div>
+
+    <a class="back" href="/dashboard">Back to dashboard</a>
+
 </div>
-
-<p><a href="/dashboard">Back to dashboard</a></p>
 </body>
 </html>

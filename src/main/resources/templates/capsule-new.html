@@ -2,20 +2,42 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>New capsule</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>New capsule - Time Capsule</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-<h1>New capsule</h1>
+<div class="page page-narrow">
 
-<p th:if="${error != null}" th:text="${error}" style="color: red"></p>
+    <div class="nav">
+        <a class="logo" href="/dashboard"><span class="logo-mark"></span>Time Capsule</a>
+        <div class="nav-right">
+            <a class="ghost" href="/signout">Sign out</a>
+        </div>
+    </div>
 
-<form method="post" action="/capsule/new">
-    <p>Title<br><input type="text" name="title" maxlength="200" size="50" required></p>
-    <p>Message<br><textarea name="body" rows="8" cols="60" required></textarea></p>
-    <p>Unlock date and time<br><input type="datetime-local" name="unlockAt" required></p>
-    <p><button type="submit">Save capsule</button></p>
-</form>
+    <!-- The form is written on a sheet of paper -->
+    <div class="paper">
+        <h1>New capsule</h1>
 
-<p><a href="/dashboard">Back to dashboard</a></p>
+        <p class="error" th:if="${error != null}" th:text="${error}"></p>
+
+        <form method="post" action="/capsule/new">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" maxlength="200" required>
+
+            <label for="body">Message</label>
+            <textarea id="body" name="body" required></textarea>
+
+            <label for="unlockAt">Unlock date and time</label>
+            <input type="datetime-local" id="unlockAt" name="unlockAt" required>
+
+            <button type="submit" class="button">Save capsule</button>
+        </form>
+    </div>
+
+    <a class="back" href="/dashboard">Back to dashboard</a>
+
+</div>
 </body>
 </html>
